@@ -5,11 +5,13 @@ from app.models.user import User
 from app.core.config import settings
 from app.db.database import Base, engine
 from app.routers import auth
+from app.routers import auth, movies
 
 Base.metadata.create_all(bind=engine)
 app = FastAPI(title=settings.app_name)
 
 app.include_router(auth.router)
+app.include_router(movies.router)
 @app.get("/")
 def root():
     return {"Message": "Your Movie API is running."}
